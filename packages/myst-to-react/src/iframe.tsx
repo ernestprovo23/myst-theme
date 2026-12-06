@@ -24,6 +24,7 @@ function getStyleValue(width?: number | string): number | undefined {
 
 export const IFrame: NodeRenderer = ({ node, className }) => {
   const width = getStyleValue(node.width) || 70;
+  const { height } = node;
   return (
     <div
       id={node.label || undefined}
@@ -33,7 +34,7 @@ export const IFrame: NodeRenderer = ({ node, className }) => {
       <div
         className="relative inline-block"
         style={{
-          paddingBottom: '60%',
+          paddingBottom: height ? undefined : '60%',
           width: `min(max(${width}%, 500px), 100%)`,
         }}
       >
@@ -46,8 +47,8 @@ export const IFrame: NodeRenderer = ({ node, className }) => {
           allow="autoplay"
           style={{
             width: '100%',
-            height: '100%',
-            position: 'absolute',
+            height: height || '100%',
+            position: height ? undefined : 'absolute',
             top: 0,
             left: 0,
             border: 'none',
